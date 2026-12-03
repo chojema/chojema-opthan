@@ -66,21 +66,33 @@ final class KeyRemapper {
         }
     }
 
-    private static func post(keyCode: CGKeyCode, flags: CGEventFlags) {
+    /// With pressModifiers, the modifier key is also pressed and released around the key: without the
+    /// release the system input source switcher stays on screen until the next modifier key.
+    private static func post(keyCode: CGKeyCode, flags: CGEventFlags, pressModifiers: Bool = false) {
         let source = CGEventSource(stateID: .privateState)
-        for down in [true, false] {
-            guard let e = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: down) else { continue }
-            e.flags = flags
+        let capsLock = CGEventSource.flagsState(.hidSystemState).intersection(.maskAlphaShift)
+        func send(_ key: CGKeyCode, down: Bool, flags: CGEventFlags, modifier: Bool = false) {
+            guard let e = CGEvent(keyboardEventSource: source, virtualKey: key, keyDown: down) else { return }
+            if modifier { e.type = .flagsChanged }
+            e.flags = flags.union(capsLock)
             e.setIntegerValueField(.eventSourceUserData, value: marker)
             e.post(tap: .cghidEventTap)
         }
+        let modifierKey = CGKeyCode(flags.contains(.maskControl) ? kVK_Control
+            : flags.contains(.maskCommand) ? kVK_Command
+            : flags.contains(.maskAlternate) ? kVK_Option : kVK_Shift)
+        let wrap = pressModifiers && !flags.intersection([.maskControl, .maskCommand, .maskAlternate, .maskShift]).isEmpty
+        if wrap { send(modifierKey, down: true, flags: flags, modifier: true) }
+        send(keyCode, down: true, flags: flags)
+        send(keyCode, down: false, flags: flags)
+        if wrap { send(modifierKey, down: false, flags: [], modifier: true) }
     }
 
     /// Prefers the system shortcut, because selecting a Korean source through TIS is known to
     /// update the menu bar without switching the focused app's input on some macOS versions.
     private static func toggleInputSource() {
         if let (keyCode, flags) = previousInputSourceShortcut() {
-            post(keyCode: keyCode, flags: flags)
+            post(keyCode: keyCode, flags: flags, pressModifiers: true)
         } else {
             selectOtherInputSource()
         }
