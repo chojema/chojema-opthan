@@ -1,6 +1,6 @@
 "Running" = "동작 중";
-"Waiting for Accessibility permission" = "손쉬운 사용 권한 대기 중";
-"Open Accessibility Settings…" = "손쉬운 사용 설정 열기…";
+"Waiting for permission" = "권한 대기 중";
+"Open Privacy Settings…" = "권한 설정 열기…";
 "Right Option: Korean/English" = "오른쪽 Option: 한/영 전환";
 "Right Option + H: Hanja" = "오른쪽 Option + H: 한자 변환";
 "Launch at Login" = "로그인 시 자동 실행";

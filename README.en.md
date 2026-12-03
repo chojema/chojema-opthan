@@ -22,12 +22,14 @@ The left Option key keeps working as usual. Use the left Option key to type spec
 
 1. Download `ChojemaOptHan-<version>.zip` from [Releases](../../releases/latest), unzip it, and move `Chojema OptHan.app` to the Applications folder.
 2. Open the app. If macOS warns about an unidentified developer, click "Open Anyway" in System Settings > Privacy & Security.
-3. Turn on Chojema OptHan in System Settings > Privacy & Security > Accessibility. It starts working immediately.
+3. In System Settings > Privacy & Security, turn on Chojema OptHan under the item below. If it is not listed, click (+) and add the app from the Applications folder. It starts working immediately.
+   - macOS 27 or later: System & App Protection Override
+   - Earlier versions: Accessibility
 4. Optionally, turn on "Launch at Login" from the ⌥ icon in the menu bar.
 
 ## Updating
 
-If the app stops working after an update, remove Chojema OptHan from the Accessibility list (−) and turn it on again.
+If the app stops working after an update, remove Chojema OptHan from the permission list in step 3 of Installation (−), then add it and turn it on again.
 
 ## Notes
 

@@ -36,8 +36,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if remapper.isRunning {
             menu.addItem(info(L("Running")))
         } else {
-            menu.addItem(info(L("Waiting for Accessibility permission")))
-            menu.addItem(action(L("Open Accessibility Settings…"), #selector(openAccessibilitySettings)))
+            menu.addItem(info(L("Waiting for permission")))
+            menu.addItem(action(L("Open Privacy Settings…"), #selector(openAccessibilitySettings)))
         }
         menu.addItem(.separator())
         menu.addItem(info(L("Right Option: Korean/English")))
